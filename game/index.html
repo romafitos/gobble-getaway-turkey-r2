@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Getaway — a turkey's great Thanksgiving escape</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="grade" aria-hidden="true"></div>
+
+<header id="hud" class="hidden">
+  <div class="panel score"><span class="label">SCORE</span><span id="hud-score" class="num">0</span></div>
+  <div class="panel route">
+    <div class="route-top"><span id="hud-stage">STAGE 1/3 · FARMYARD</span><span id="hud-dist" class="num">0 m to the barn</span></div>
+    <div class="track"><div id="hud-fill"></div><i id="hud-farmer"></i><i id="hud-turkey"></i><b class="cp" style="left:36.2%"></b><b class="cp" style="left:68.6%"></b></div>
+  </div>
+  <div class="panel lives"><span class="label">FEATHERS</span><span id="hud-lives"></span></div>
+</header>
+<div id="hud-low" class="hidden">
+  <div class="panel chase"><span class="label">FARMER</span><span id="hud-gap" class="num">9.0 m</span><div class="meter"><div id="hud-gapbar"></div></div></div>
+  <div class="panel dash"><span class="label">DASH</span><div class="meter"><div id="hud-stam"></div></div></div>
+</div>
+<div id="banner"></div>
+
+<section id="screen-title" class="screen">
+  <div class="title-card">
+    <p class="kicker">A THANKSGIVING ESCAPE</p>
+    <h1>GOBBLE<br>GETAWAY</h1>
+    <p class="tag">Farmer Hollis wants you for dinner. Run from the farmyard, through the barn and out of the kitchen.</p>
+    <button id="btn-start" class="cta">RUN FOR IT</button>
+    <ul class="keys">
+      <li><kbd>A</kbd><kbd>D</kbd> pace</li><li><kbd>Space</kbd> / click jump · hold to flap</li>
+      <li><kbd>S</kbd> duck</li><li><kbd>Shift</kbd> dash</li><li><kbd>E</kbd> hide in cover</li>
+    </ul>
+    <p id="title-best" class="best"></p>
+  </div>
+</section>
+
+<section id="screen-end" class="screen hidden">
+  <div class="end-card">
+    <p id="end-kicker" class="kicker">YOU GOT AWAY</p>
+    <h2 id="end-title">ESCAPED!</h2>
+    <p id="end-line" class="tag"></p>
+    <dl class="stats">
+      <div><dt>SCORE</dt><dd id="end-score" class="num">0</dd></div>
+      <div><dt>DISTANCE</dt><dd id="end-dist" class="num">0 m</dd></div>
+      <div><dt>CORN</dt><dd id="end-corn" class="num">0</dd></div>
+      <div><dt>BEST</dt><dd id="end-best" class="num">0</dd></div>
+    </dl>
+    <button id="btn-again" class="cta">RUN AGAIN · R</button>
+  </div>
+</section>
+
+<section id="screen-pause" class="screen hidden"><div class="end-card small"><h2>PAUSED</h2><p class="tag">P to resume · M sound</p></div></section>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

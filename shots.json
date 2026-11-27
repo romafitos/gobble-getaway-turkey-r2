@@ -1,0 +1,8 @@
+[
+  { "name": "1-kitchen-chase.jpg", "query": "?shot=kitchen&seed=1127" },
+  { "name": "2-title.jpg", "query": "?shot=title&seed=1127" },
+  { "name": "3-farmyard-hide.jpg", "query": "?shot=farmyard&seed=1127" },
+  { "name": "4-escaped.jpg", "query": "?shot=escaped&seed=1127" },
+  { "name": "x-barn.jpg", "query": "?shot=barn&seed=1127" },
+  { "name": "x-caught.jpg", "query": "?shot=caught&seed=1127" }
+]
