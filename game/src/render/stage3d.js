@@ -90,9 +90,12 @@ export function createStage3d(host) {
   // Frame the chase: turkey a little right of centre, farmer in shot when he is close.
   function follow(turkeyX, farmerX, dt, opts = {}) {
     const gap = turkeyX - farmerX;
-    const wantX = turkeyX - clamp(gap, 2, 9) * 0.42 + 1.2 + (opts.offsetX || 0);
+    // Live play leads the camera a metre ahead and follows tightly, so a sprinting turkey
+    // never drifts off the right edge and the hazards coming at it stay in view.
+    const lead = dt > 0 ? 1.0 : 0;
+    const wantX = turkeyX - clamp(gap, 2, 9) * 0.42 + 1.2 + lead + (opts.offsetX || 0);
     const wantZoom = opts.zoom ?? lerp(1.0, 1.18, clamp((9 - gap) / 7, 0, 1));
-    if (dt <= 0) { rig.x = wantX; rig.zoom = wantZoom; } else { rig.x = damp(rig.x, wantX, 4, dt); rig.zoom = damp(rig.zoom, wantZoom, 2.5, dt); }
+    if (dt <= 0) { rig.x = wantX; rig.zoom = wantZoom; } else { rig.x = damp(rig.x, wantX, 10, dt); rig.zoom = damp(rig.zoom, wantZoom, 2.5, dt); }
     rig.shake = Math.max(0, rig.shake - dt * 2.5);
     const sx = rig.shake ? (Math.sin(performance.now() * 0.07) * rig.shake * 0.25) : 0;
     const dist = (opts.dist ?? rig.z) / rig.zoom;
